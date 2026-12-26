@@ -1,0 +1,65 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="OnAddinLoad">
+    <ribbon startFromScratch="false">
+        <tabs>
+            <tab id="pwTab" label="MWL工具">
+                <group id="pwGroupLayout" label="排版">
+                    <button id="btnLayout" label="原地排版" size="large" onAction="OnAction"
+                            getImage="GetImage" visible="true" enabled="true"
+                            screentip="把图片按网格重排"
+                            supertip="选中要排的图片后按一下；不选则排整页。排版范围就是这些图片当前占的最大外框，不需要额外画矩形。"/>
+                    <button id="btnUndo" label="撤销排版" size="large" onAction="OnAction"
+                            getImage="GetImage" visible="true" enabled="true"
+                            screentip="撤销当前这一页的上一次操作"
+                            supertip="只还原当前这一页（排版或统一大小）的上一次操作，别的页不动。同一页做过多回时，每按一次往回归一次。"/>
+                    <button id="btnSize" label="统一大小" size="large" onAction="OnAction"
+                            getImage="GetImage" visible="true" enabled="true"
+                            screentip="把选中的图片统一成一样大"
+                            supertip="先按住 Ctrl 在页面上多选至少两张图片，再按这里选基准和方式：同宽同高（不变形、居中裁切）/ 只统一宽 / 只统一高。"/>
+                </group>
+                <group id="pwGroupProtect" label="保护">
+                    <button id="btnSnap" label="本页快照" size="large" onAction="OnAction"
+                            getImage="GetImage" visible="true" enabled="true"
+                            screentip="把这一页现在的位置和大小记下来"
+                            supertip="给本页所有对象拍一张快照（位置、大小、旋转、图片裁剪）。之后误移动了，用「还原本页」恢复。"/>
+                    <button id="btnRestore" label="还原本页" size="large" onAction="OnAction"
+                            getImage="GetImage" visible="true" enabled="true"
+                            screentip="回到本页快照时的样子"
+                            supertip="把本页对象恢复到最近一次「本页快照」的位置、大小和裁剪。"/>
+                    <button id="btnLock" label="锁定" size="large" onAction="OnAction"
+                            getImage="GetImage" visible="true" enabled="true"
+                            screentip="只锁选中的对象"
+                            supertip="先在页面上选中要锁的对象（按住 Ctrl 可多选），再按「锁定」：拖不动、点不中、框选不上；没锁的对象照常编辑。已锁定时再选新对象按「锁定」可以追加。"/>
+                    <button id="btnUnlock" label="解锁" size="large" onAction="OnAction"
+                            getImage="GetImage" visible="true" enabled="true"
+                            screentip="解开本页所有锁定的对象"
+                            supertip="解开当前这一页被锁定的对象，解锁后它们又能自由移动了。"/>
+                </group>
+                <group id="pwGroupExport" label="导出">
+                    <button id="btnExportOne" label="导出本页" size="large" onAction="OnAction"
+                            getImage="GetImage" visible="true" enabled="true"
+                            screentip="把这一页单独存成一个 .pptx"
+                            supertip="在当前文档旁边新建「导出」文件夹，生成一份只含这一页的 pptx；原文件不动，也不改当前文档。"/>
+                    <button id="btnExportSel" label="导出选中页" size="large" onAction="OnAction"
+                            getImage="GetImage" visible="true" enabled="true"
+                            screentip="把选中的几页存成一个 .pptx"
+                            supertip="先在左侧缩略图里 Shift / Ctrl 点选多页，再按这里；一页都没选就是导出当前页。"/>
+                </group>
+                <group id="pwGroupLine" label="画线">
+                    <button id="btnLine" label="画线模式" size="large" onAction="OnAction"
+                            getImage="GetImage"
+                            visible="true" enabled="true"
+                            screentip="滚轮只缩放，不再翻页"
+                            supertip="开启后：滚轮=放大缩小（永远停在当前页）/ 中键按住+滚轮=上下平移（不会翻页）/ Alt+滚轮=同上 / Shift+滚轮=左右平移 / Ctrl+滚轮=原来的粗调。再按一次关闭。"/>
+                </group>
+                <group id="pwGroupCfg" label="参数">
+                    <button id="btnSetting" label="排版参数" size="large" onAction="OnAction"
+                            getImage="GetImage" visible="true" enabled="true"
+                            screentip="间距、每行最多几张"/>
+                    <button id="btnHelp" label="使用说明" size="large" onAction="OnAction"
+                            getImage="GetImage" visible="true" enabled="true"
+                            screentip="两步上手"/>
+                </group>
+            </tab>
+        </tabs>
+    </ribbon>
+</customUI>

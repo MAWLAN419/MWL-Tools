@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MWL工具 · 怎么用</title>
+<style>
+  html, body { margin: 0; background: #282828; color: #D8D8D8;
+               font: 13px/1.75 "Microsoft YaHei", DengXian, sans-serif; }
+  body { padding: 18px 22px 22px; }
+  h3 { margin: 0 0 14px; font-size: 15px; color: #EDEDED; font-weight: 600; }
+  ol { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 12px; }
+  b { color: #ED9E5C; font-weight: 600; }
+  code { background: #333; color: #D9C08C; padding: 1px 5px; border-radius: 3px;
+         font-family: Consolas, monospace; font-size: 12px; }
+  .note { margin-top: 16px; padding: 10px 12px; background: #2E2E2E;
+          border-left: 3px solid #C4655C; color: #B8B8B8; font-size: 12px; }
+  .note b { color: #C4655C; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 4px; }
+  td { padding: 5px 8px; border-bottom: 1px solid #333; font-size: 12.5px;
+       vertical-align: top; }
+  td:first-child { width: 108px; color: #D9C08C; white-space: nowrap;
+                   font-family: Consolas, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h3>两步排好一页照片</h3>
+  <ol>
+    <li>把照片<b>插入</b>到这一页（插入 → 图片，可以一次多选）。位置、大小随便摆。</li>
+    <li><b>选中要排的照片</b>，点「原地排版」。什么都不选就是排整页。</li>
+  </ol>
+
+  <div class="note" style="border-left-color:#ED9E5C;">
+    <b>排版范围</b>＝选中的这些图片当前占的<b>最大外框</b>（最左 / 最上 到 最右 / 最下）。<br>
+    想让这一块更大，先把图片摊开占更大的范围，再按一次；不用另外画矩形。
+  </div>
+
+  <div class="note">
+    <b>排错了不要慌。</b>按「撤销排版」只还原<b>当前这一页</b>的上一次排版，别的页不受影响；
+    同一页排了多次，每按一次往回归一次。<br>
+    <b>排版不会自动保存文件</b>，看着满意再自己 Ctrl+S。
+  </div>
+
+  <h3 style="margin-top:22px;border-top:1px solid #3A3A3A;padding-top:16px;">
+    统一大小 / 本页快照 / 锁定位置
+  </h3>
+  <table>
+    <tr><td>统一大小</td><td>按住 <b>Ctrl</b> 在页面上多选至少两个元素（图片、文本框、形状、组合都可以）→ 按「统一大小」→
+        选基准（最大 / 最小 / 第一个）和方式：<b>同宽同高</b>（图片居中裁切不变形，其它元素直接设宽高）、
+        只统一宽、只统一高（所有元素另一个方向按各自比例缩放）。做完可以「撤销排版」还原。</td></tr>
+    <tr><td>本页快照</td><td>把这一页所有对象的<b>位置、大小、旋转、图片裁剪</b>记下来。</td></tr>
+    <tr><td>还原本页</td><td>把本页恢复到最近一次快照。之后误移动了就用它。</td></tr>
+    <tr><td>锁定</td><td>先在页面上<b>选中要锁的对象</b>（按住 Ctrl 可多选），
+        再按「锁定」——<b>只锁选中的对象</b>：拖不动、改不了大小，点不中、也框选不上；
+        本页其它没锁的对象照常编辑，盖在被锁对象上面的未锁对象照常能点、能拖；
+        框选 / Ctrl+A 只会选中没锁的（被锁的不会进选区）。没选中任何对象时会提示先选（不会锁整页）。<br>
+        已经锁着的页再选新对象按「锁定」，可以把新选的追加进来。</td></tr>
+    <tr><td>解锁</td><td>按「解锁」= 解开<b>当前这一页</b>所有被锁的对象（旁边单独一个按钮）。
+        本页有锁定时不能排版、统一大小、撤销、还原快照（要先解锁）。</td></tr>
+  </table>
+  <div class="note" style="border-left-color:#4CAF50;margin-top:10px;">
+    <b>锁定是怎么锁的（1.5.0 起）：</b>锁定会把选中的对象搬进这一页专用的「自定义版式」
+    （母版视图里的版式），并把这一页切到这个版式。版式上的东西在普通视图里天生点不中、
+    框不上、拖不动 —— 所以上面的锁定是 WPS 原生行为，不再靠模拟鼠标。
+    解锁时把对象搬回这一页、切回原版式并删掉临时版式。<br>
+    注意：锁定期间对象的层级会沉到页面内容下面；解锁时按锁定前的 z 序自动还原（1.6.0 起），
+    锁定期间新加的对象保持在最上层，不会被压到锁定对象下面（1.7.1 起）。
+    锁定状态存放在文档里（保存也会带着），重启后台服务也不会丢；「解锁」仍可恢复。
+    自定义版式页（1.6.0 起，<b>部分支持</b>）：如果这一页用的自定义版式<b>只被这一页使用</b>，
+    可以直接锁——不切版式、不改样式，把锁的对象搬进这一页自己的版式里（锁时版式名会临时带
+    ML版式- 前缀，解锁后改回）。<b>共享的自定义版式</b>（还有别的页在用）仍不支持：
+    WPS 没法把自定义版式单独指定回一页，硬锁会把对象显示到同版式的其它页上。
+  </div>
+  <div class="note" style="border-left-color:#ED9E5C;">
+    快照和锁定记录都只在后台服务内存里：<b>重启后台服务会清空</b>；每页一份，互不干扰。<br>
+    锁定按页生效，也按对象生效：锁了第 2 页的 2 张图，第 2 页其它对象和其它页都能正常编辑。
+    锁定期间仍可用滚轮缩放 / 翻页，切换幻灯片和点功能区按钮不受影响。
+  </div>
+
+  <p style="margin-top:16px;color:#8A8A8A;font-size:12px;">
+    排完还是原生图片对象，可以继续拖动、改大小、重新裁切。<br>
+    组合里的图片不会被排，需要的话先取消组合。
+  </p>
+
+  <h3 style="margin-top:22px;border-top:1px solid #3A3A3A;padding-top:16px;">
+    把某几页单独存成一个 pptx
+  </h3>
+  <table>
+    <tr><td>导出本页</td><td>把<b>当前这一页</b>存成一个独立的 .pptx</td></tr>
+    <tr><td>导出选中页</td><td>先在左侧缩略图里 <b>Shift / Ctrl</b> 点选多页，再按这个；
+        一页都没选就是导出当前页</td></tr>
+  </table>
+  <div class="note" style="border-left-color:#ED9E5C;">
+    文件放在<b>「原文件所在文件夹\导出\」</b>里，名字带页号（例如
+    <code>汇报_第3页.pptx</code>、<code>汇报_第2-5页（4页）.pptx</code>）。<br>
+    <b>原文件不会被改动</b>，导完会自动打开那个文件夹。
+  </div>
+
+  <h3 style="margin-top:22px;border-top:1px solid #3A3A3A;padding-top:16px;">
+    画线画形状时，滚轮老是翻页？开「画线模式」
+  </h3>
+  <p style="margin:0 0 10px;">点功能区的<b>「画线模式」</b>按钮，按钮亮起就是开着了；再点一次关掉。</p>
+  <table>
+    <tr><td>滚轮</td><td><b>上下移动</b>视图（原生滚动，不再放大缩小）</td></tr>
+    <tr><td>Shift + 滚轮</td><td><b>左右移动</b>视图</td></tr>
+    <tr><td>Ctrl + 滚轮</td><td>原生粗调<b>放大缩小</b>（交回 WPS 自己处理）</td></tr>
+    <tr><td>中键按住 / Alt + 滚轮</td><td>也是上下移动（旧手势保留）</td></tr>
+  </table>
+  <div class="note" style="border-left-color:#ED9E5C;">
+    画线模式开着时，会在当前页的版式里临时放 4 个很远的小透明图形（离页边 4000pt），
+    把可滚动范围撑大，滚轮上下移动时不容易翻到上一页/下一页；关掉时自动删掉，版面恢复原样。<br>
+    不再用「空格 + 滚轮」：在 WPS 里按空格会触发打字 / 进入文本编辑，改了会更麻烦。<br>
+    只有 WPS 演示窗口在最前面时才生效，切到浏览器、微信、资源管理器都完全不受影响。<br>
+    开关状态记在后台服务里，关掉 WPS 再打开还是上次的样子。
+  </div>
+</body>
+</html>

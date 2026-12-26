@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MWL工具 · 统一大小</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #282828; color: #D8D8D8;
+               font: 13px/1.6 "Microsoft YaHei", DengXian, sans-serif; }
+  body { padding: 16px 20px 0; }
+  h3 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #EDEDED;
+       letter-spacing: .3px; }
+  .hint { color: #8A8A8A; font-size: 12px; line-height: 1.7; margin: 0 0 12px; }
+  .row { display: flex; align-items: center; margin-bottom: 10px; }
+  .row label { width: 72px; color: #A8A8A8; flex: none; }
+  .row select { flex: 1; height: 26px; background: #2B2B2B; color: #EDEDED;
+                border: 1px solid #3D3D3D; border-radius: 3px; padding: 0 6px;
+                font: inherit; outline: none; }
+  .row select:focus { border-color: #4772B3; }
+  .bar { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  button { height: 26px; padding: 0 16px; border: 0; border-radius: 3px;
+           background: #545454; color: #EDEDED; font: inherit; cursor: pointer; }
+  button:hover { background: #5E5E5E; }
+  button.primary { background: #ED9E5C; color: #1D1D1D; font-weight: 600; }
+  button.primary:hover { background: #F2AE73; }
+  #msg { font-size: 12px; color: #8FBF7F; line-height: 1.6; }
+  #msg.err { color: #C4655C; }
+</style>
+</head>
+<body>
+  <h3>统一大小</h3>
+  <p class="hint">先在页面上按住 <b>Ctrl</b> 多选至少两个元素（图片、文本框、形状、组合都可以），再点「确定」。</p>
+
+  <div class="row">
+    <label>以谁为准</label>
+    <select id="base">
+      <option value="largest">最大的元素</option>
+      <option value="smallest">最小的元素</option>
+      <option value="first">第一个（最先选的）</option>
+    </select>
+  </div>
+  <div class="row">
+    <label>怎么统一</label>
+    <select id="mode">
+      <option value="both">同宽同高（图片居中裁切，其它元素直接设宽高）</option>
+      <option value="width">只统一宽度（所有元素高度按各自比例）</option>
+      <option value="height">只统一高度（所有元素宽度按各自比例）</option>
+    </select>
+  </div>
+
+  <div class="bar">
+    <button class="primary" onclick="go()">确定</button>
+    <button onclick="window.close()">关闭</button>
+  </div>
+  <div id="msg" style="margin-top:10px;"></div>
+
+<script>
+var BRIDGE = "http://127.0.0.1:8619";
+function q(id) { return document.getElementById(id); }
+
+function get(url, cb) {
+  var x = new XMLHttpRequest();
+  x.open("GET", url, true);
+  x.timeout = 90000;
+  x.onreadystatechange = function () {
+    if (x.readyState !== 4) { return; }
+    if (x.status === 0) { cb(null); return; }
+    try { cb(JSON.parse(x.responseText)); } catch (e) { cb(null); }
+  };
+  x.send();
+}
+
+function go() {
+  q("msg").className = "";
+  q("msg").textContent = "正在处理…";
+  var url = BRIDGE + "/api/size?base=" + encodeURIComponent(q("base").value)
+          + "&mode=" + encodeURIComponent(q("mode").value);
+  get(url, function (res) {
+    if (!res) {
+      q("msg").className = "err";
+      q("msg").textContent = "后台服务没响应。先确认服务在跑，再点一次「确定」。";
+      return;
+    }
+    if (!res.ok) {
+      q("msg").className = "err";
+      q("msg").textContent = res.error || "没有成功";
+      return;
+    }
+    q("msg").className = "";
+    q("msg").textContent = res.msg || ("已统一 " + res.count + " 个元素");
+  });
+}
+</script>
+</body>
+</html>

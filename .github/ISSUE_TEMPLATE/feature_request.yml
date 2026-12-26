@@ -1,0 +1,24 @@
+name: 功能建议 / Feature request
+description: 建议一个新按钮、改进一个工作流，或报告兼容性问题
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你遇到的使用问题
+      description: 现在哪个操作最费时间 / 最容易出错？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的解决方式
+      description: 希望按钮叫什么、放在哪里、怎么用；如果涉及其他 WPS 版本请说明
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充信息（可选）
+      description: WPS 版本、Windows 版本、截图或参考实现

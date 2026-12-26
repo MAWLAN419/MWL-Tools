@@ -1,0 +1,58 @@
+name: 问题反馈 / Bug report
+description: 某个按钮没反应、结果不对、WPS 报错或界面异常
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请确认：你是在**副本演示稿**上复现的；不要在 Issue 中粘贴私人文档内容。
+  - type: input
+    id: version
+    attributes:
+      label: MWL工具版本
+      placeholder: "例如 1.7.13"
+    validations:
+      required: true
+  - type: input
+    id: wps
+    attributes:
+      label: WPS 版本 / Windows 版本
+      placeholder: "例如 WPS Office 12.1.0.18608 / Windows 11 64 位"
+    validations:
+      required: true
+  - type: dropdown
+    id: feature
+    attributes:
+      label: 涉及的功能
+      options:
+        - 原地排版
+        - 撤销排版
+        - 统一大小
+        - 本页快照 / 还原本页
+        - 锁定 / 解锁
+        - 导出本页 / 导出选中页
+        - 画线模式
+        - 排版参数 / 使用说明
+        - 安装 / 卸载 / 启动
+        - 桌面照片墙程序
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤与实际结果
+      description: 写了什么、点了什么、期望什么、实际发生了什么
+      placeholder: |
+        1. ...
+        2. ...
+        期望：
+        实际：
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图（可选）
+      description: 请先去掉个人路径和文档隐私；可附 wps_bridge.log 的最后几十行

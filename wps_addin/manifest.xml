@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<JsPlugin>
+  <ApiVersion>1.0.0</ApiVersion>
+  <Name>MWL工具</Name>
+  <Description>MWL工具：图片原地排版、统一大小、本页快照/还原、锁定位置、导出某几页为 pptx、画线时锁定滚轮缩放</Description>
+</JsPlugin>

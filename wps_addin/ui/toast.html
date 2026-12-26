@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MWL工具</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+  body { background: #292B2E; color: #EDEDED;
+         font: 13px/1.55 "Microsoft YaHei", DengXian, sans-serif;
+         display: flex; align-items: center; box-sizing: border-box;
+         padding: 0 18px 2px; position: relative; }
+  #mark { flex: none; width: 30px; height: 30px; border-radius: 50%;
+          margin-right: 12px; background: #5C9A52; color: #F6FFF2;
+          font: 700 18px/30px "Microsoft YaHei", sans-serif;
+          text-align: center; }
+  #msg { flex: 1; white-space: pre-line; word-break: break-word;
+         font-size: 13px; line-height: 1.55; }
+  #bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+         background: #ED9E5C; transform-origin: left center;
+         animation: shrink linear forwards; }
+  @keyframes shrink { from { width: 100%; } to { width: 0%; } }
+  body.warn #mark { background: #C8863D; color: #FFF9EF; }
+  body.warn #bar { background: #C8863D; }
+</style>
+</head>
+<body>
+  <div id="mark">✓</div>
+  <div id="msg"></div>
+  <div id="bar"></div>
+<script>
+(function () {
+  function get(k) {
+    var m = new RegExp("[?&]" + k + "=([^&]*)").exec(location.search || "");
+    if (!m) { return ""; }
+    try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return m[1]; }
+  }
+  var msg = get("m") || "已完成";
+  var ms = parseInt(get("ms") || "2600", 10);
+  if (!isFinite(ms) || ms < 500) { ms = 2600; }
+  var lv = get("lv") || "ok";
+  document.getElementById("msg").textContent = msg;
+  if (lv === "warn") {
+    document.body.className = "warn";
+    document.getElementById("mark").textContent = "!";
+  }
+  document.getElementById("bar").style.animationDuration = ms + "ms";
+  var gone = false;
+  function bye() {
+    if (gone) { return; }
+    gone = true;
+    try { window.close(); } catch (e) { }
+    setTimeout(function () { try { window.top.close(); } catch (e) { } }, 80);
+  }
+  setTimeout(bye, ms);
+  document.body.addEventListener("click", bye, false);
+})();
+</script>
+</body>
+</html>

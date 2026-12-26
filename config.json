@@ -1,0 +1,38 @@
+{
+  "rect_cm": {
+    "w": 24.0,
+    "h": 18.0
+  },
+  "gap_cm": 0.25,
+  "eps": 0.05,
+  "warn_delta": 0.03,
+  "max_row_spread": 0.1,
+  "max_per_row": 6,
+  "candidates": 3,
+  "input_dir": "input",
+  "demo_dir": "demo",
+  "out_dir": "out",
+  "source_dir": "",
+  "limit": 6,
+  "seed": null,
+  "preview_px_per_cm": 42,
+  "round_decimals": 4,
+  "clipboard_px_per_cm": 120,
+  "export": {
+    "page": "16:9",
+    "page_fit": "scale",
+    "margin_cm": 0.8,
+    "max_edge_px": 2000,
+    "jpeg_quality": 88,
+    "border_color": "E5E7EB",
+    "border_pt": 0.75,
+    "caption": "index",
+    "marks": false
+  },
+  "wps": {
+    "gap_cm": 0.2,
+    "max_per_row": 6,
+    "eps": 0.05,
+    "max_spread": 0.1
+  }
+}

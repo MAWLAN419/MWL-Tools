@@ -1,0 +1,7 @@
+# MWL工具 runtime dependencies (Windows 10/11, Python 3.12)
+# Versions below were used during testing of v1.7.13.
+PyQt6>=6.7          # desktop photo-wall window
+Pillow>=10.0        # image inspection and thumbnails
+python-pptx>=1.0    # editable PPTX output
+pywin32>=306        # WPS COM / Windows integration
+lxml>=5.0           # XML handling used by python-pptx helpers

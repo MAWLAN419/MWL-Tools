@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local build / packaging artifacts
+build/
+build_pkg/
+dist/
+release/
+*.spec.bak
+*.pem
+
+# Runtime output, logs and user data
+*.log
+out/
+导出/
+exports/
+gui_stdout.log
+gui_stderr.log
+wps_bridge.log
+config.local.json
+presets.local.json
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
