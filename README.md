@@ -7,7 +7,7 @@
 **面向 WPS 演示的排版、对象保护、导出与画线辅助加载项。**  
 它把散乱图片排版、统一大小、快照还原、锁定解锁、分页导出等高频操作，集中放到 WPS 演示功能区里，减少重复的手工操作。
 
-[![Release](https://img.shields.io/badge/release-v1.7.13-ED9E5C?style=flat-square)](../../releases/latest)
+[![Release](https://img.shields.io/badge/release-v1.7.14-ED9E5C?style=flat-square)](../../releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-0078D4?style=flat-square)](#系统要求)
 [![Python](https://img.shields.io/badge/python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](requirements.txt)
@@ -49,13 +49,13 @@ WPS 演示功能区一共有 **12 个按钮**，分成五类：
 
 除了 WPS 加载项，仓库里也包含配套的 **桌面照片墙排版程序**：选择照片/文件夹 → 自动生成候选版面 → 导出可编辑 PPTX，或复制到剪贴板再粘贴到 PPT。
 
-> 当前公开版本：**v1.7.13**。项目仍在持续维护，功能以 Release 和代码为准。
+> 当前公开版本：**v1.7.14**。项目仍在持续维护，功能以 Release 和代码为准。
 
 ## 界面截图
 
 ![MWL工具功能区](docs/images/ribbon.png)
 
-*WPS 演示顶部的「MWL工具」选项卡（1.7.13 实际运行截图）*
+*WPS 演示顶部的「MWL工具」选项卡（实际运行截图）*
 
 ![WPS 演示界面](docs/images/wps-screenshot.png)
 
@@ -80,13 +80,14 @@ WPS 演示功能区一共有 **12 个按钮**，分成五类：
 ### 方式 A：下载安装包（普通用户推荐）
 
 1. 打开本仓库的 **Releases** 页面，下载最新版本：
-   - `MWL-Tools_v1.7.13_Setup.exe`：**推荐**。图形化安装，会注册桌面/开始菜单快捷方式，并安装 WPS 加载项与本地后台服务。
-   - `MWL-Tools_v1.7.13_Portable.zip`：免安装。解压到任意文件夹，双击 `MLTools-WPS.exe` 安装 WPS 加载项；双击 `MLTools.exe` 启动桌面照片墙程序。
+   - `MWL-Tools_v1.7.14_Setup.exe`：**推荐**。图形化安装，会注册桌面/开始菜单快捷方式，并安装 WPS 加载项与本地后台服务。
+   - `MWL-Tools_v1.7.14_Portable.zip`：免安装。解压到任意文件夹，双击 `MLTools-WPS.exe` 安装 WPS 加载项；双击 `MLTools.exe` 启动桌面照片墙程序。需要卸载时，双击文件夹里的 `卸载 WPS 插件.cmd`。
 2. 安装完成后，**完全退出 WPS**（包括系统托盘图标），然后重新打开 WPS 演示和任意 `.pptx`。
 3. 顶部功能区出现 **「MWL工具」** 选项卡，就可以按下面的说明使用。
 
-**卸载**：开始菜单 → `MWL工具` → `卸载 MWL工具`；也可以在 Windows 设置 → 应用 中卸载。  
-安装程序会在当前用户目录写入：程序文件、`%APPDATA%\kingsoft\wps\jsaddons\photo_wall_1.7.13\` 加载项、一个开机自启的本地服务入口（VBS）及卸载注册表项。卸载会删除这些内容。
+**卸载（安装版）**：开始菜单 → `MWL工具` → `卸载 MWL工具`；也可以在 Windows 设置 → 应用 中卸载。  
+**卸载（便携版）**：解压后的 `MLTools` 文件夹里双击 `卸载 WPS 插件.cmd`，按提示确认；会移除 WPS 加载项、开机自启和本地后台服务。卸载完成后，如不再需要，可直接删除整个 `MLTools` 文件夹。  
+安装程序会在当前用户目录写入：程序文件、`%APPDATA%\kingsoft\wps\jsaddons\photo_wall_1.7.14\` 加载项、一个开机自启的本地服务入口（VBS）及卸载注册表项。卸载会删除这些内容。
 
 ### 方式 B：从源码运行
 

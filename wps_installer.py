@@ -48,13 +48,13 @@ def main() -> int:
 
     if "--uninstall" in args:
         code, out = _run_captured(install_addin.uninstall)
-        _msg(out, "Photo Wall - 卸载 WPS 插件")
+        _msg(out, "MWL工具 - 卸载 WPS 插件")
         return code
 
     code, out = _run_captured(install_addin.install, True)
     tail = "\n\n安装成功，重启 WPS 后功能区长出「MWL工具」选项卡。" if code == 0 \
         else "\n\n有一步没成功，请把上面的提示发给作者。"
-    _msg(out + tail, "Photo Wall - 安装 WPS 插件")
+    _msg(out + tail, "MWL工具 - 安装 WPS 插件")
     return code
 
 
